@@ -3,6 +3,7 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Windows;
 
 namespace Wanxiang_PersonalMod
 {
@@ -26,8 +27,18 @@ namespace Wanxiang_PersonalMod
            
             Logger.LogInfo($"PluginName: {PluginName}, VersionString: {VersionString} is loading...");
             Harmony.PatchAll();
+            Utils.Helpers.CustomSprites = Utils.Helpers.LoadReplacementSprites();
             Logger.LogInfo($"PluginName: {PluginName}, VersionString: {VersionString} is loaded.");
             Log = Logger;
+        }
+
+        private void Update()
+        {
+            if (UnityEngine.Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                Utils.CustomSkills.Switch = !Utils.CustomSkills.Switch;
+                Logger.LogInfo($"Custom Skill Switch Toggled!: {Utils.CustomSkills.Switch}");
+            }
         }
 
        

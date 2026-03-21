@@ -67,13 +67,25 @@
       <HintPath>DLL\UnityEngine.ImageConversionModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>DLL\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule">
+      <HintPath>DLL\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.UI">
       <HintPath>DLL\UnityEngine.UI.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Patches\GameTools_Patches.cs" />
+    <Compile Include="Patches\HeroCardBg_Patches.cs" />
+    <Compile Include="Patches\HeroDetail_Patches.cs" />
     <Compile Include="Patches\Dialog_Patches.cs" />
+    <Compile Include="Patches\HeroCard_Patches.cs" />
     <Compile Include="Patches\HeroUnit_Patches.cs" />
     <Compile Include="Patches\Player_Patches.cs" />
     <Compile Include="Patches\Base_Attribute_Patches.cs" />
@@ -82,6 +94,7 @@
     <Compile Include="Patches\Battle_Patches.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\CustomSkills.cs" />
     <Compile Include="Utils\Helpers.cs" />
   </ItemGroup>
   <ItemGroup>

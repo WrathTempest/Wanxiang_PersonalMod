@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
+using UnityEngine.TextCore;
 using UnityEngine.Windows;
 
 namespace Wanxiang_PersonalMod.Utils
@@ -18,6 +20,8 @@ namespace Wanxiang_PersonalMod.Utils
         {
             "69420"
         };
+        public static readonly string Title = "<color=#ff5a00>Heavenly Demon</color>";
+        public static Dictionary<string, Sprite> CustomSprites = new Dictionary<string, Sprite>();
         private static readonly System.Random _rng = new System.Random();
         public enum BaseAttributes 
         {
@@ -66,6 +70,26 @@ namespace Wanxiang_PersonalMod.Utils
             ActionNumber = 0
         }
 
+        public static List<string> GetCustomSkills()
+        {
+            List<string> skills = new List<string>();
+            Dictionary<string, ExSkill> skillDict = ExDataFactory<ExSkill>.Instance.GetData();
+            foreach (var data in skillDict)
+            {
+                ExSkill skill = data.Value;
+                if (skill.Class != 4)
+                {
+                    continue;
+                }
+                if (skill.Type == 4)
+                {
+                    continue;
+                }
+                skills.Add(data.Key);
+            }
+            return skills;
+        }
+
         public static void SetRandomFlags(HeroUnit __instance, int count)
         {
             // Clamp input just in case
@@ -96,6 +120,28 @@ namespace Wanxiang_PersonalMod.Utils
             {
                 setters[i]();
             }
+
+            __instance.SetCombo(__instance.IsCombo);
+            __instance.SetStrength(__instance.IsStrength);
+            __instance.SetCritical(__instance.IsCritical);
+        }
+
+        public static bool IsHeavenlyDemonInit()
+        {
+            List<string> talents = GameManager.Instance.TalentsInit;
+            if (talents == null)
+            {
+                return false;
+            }
+            foreach (string talent in talents)
+            {
+                if (_talents.Contains(talent))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public static bool IsHeavenlyDemon()
@@ -112,6 +158,7 @@ namespace Wanxiang_PersonalMod.Utils
                     return true;
                 }
             }
+
             return false;
         }
 
@@ -146,15 +193,20 @@ namespace Wanxiang_PersonalMod.Utils
                 if (dataById != null)
                 {
                     int num2 = num + value;
-                    if (num2 > dataById.Max)
+                    if (num2 > 250)
                     {
-                        num2 = dataById.Max;
+                        num2 = 250;
                     }
                     if (num2 < dataById.Min)
                     {
                         num2 = dataById.Min;
                     }
                     __instance.SetValue(id, num2);
+                    if (dataById != null && dataById.IsNotify)
+                    {
+                        string dictionaryString = dataById.NameFinal;
+                        MenuEventSystem.Instance.Invoke<string>(MenuEvent.MainMenu_AddResultMsg, dictionaryString);
+                    }
                 }
             }
         }
@@ -462,25 +514,85 @@ namespace Wanxiang_PersonalMod.Utils
             return sprites;
         }
 
-        public static Sprite GetReplacementSprite(Dictionary<string, Sprite> dict, Sprite original)
+        public static Dictionary<string, TMP_SpriteAsset> LoadAllSpriteAssets(string folderPath)
         {
-            if (original == null || dict == null)
-                return original;
+            var dict = new Dictionary<string, TMP_SpriteAsset>();
 
-            string name = original.name;
+            if (!Directory.Exists(folderPath))
+                return dict;
 
-            int first = name.IndexOf('_');
-            int second = first >= 0 ? name.IndexOf('_', first + 1) : -1;
+            string[] files = Directory.GetFiles(folderPath, "*.png");
 
-            string key = second > 0 ? name.Substring(0, second) : name;
-
-            if (dict.TryGetValue(key, out Sprite replacement))
+            foreach (string file in files)
             {
-                return replacement;
+                string key = Path.GetFileNameWithoutExtension(file);
+
+                var asset = CreateSpriteAsset(file, key);
+
+                if (asset != null && !dict.ContainsKey(key))
+                    dict.Add(key, asset);
             }
 
-            // fallback to original sprite
-            return original;
+            return dict;
+        }
+
+        private static TMP_SpriteAsset CreateSpriteAsset(string filePath, string spriteName)
+        {
+            try
+            {
+                byte[] fileData = File.ReadAllBytes(filePath);
+
+                Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                texture.LoadImage(fileData);
+
+                // Create TMP Sprite Asset
+                TMP_SpriteAsset spriteAsset = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
+                spriteAsset.spriteSheet = texture;
+
+                // Create sprite
+                Sprite sprite = Sprite.Create(
+                    texture,
+                    new Rect(0, 0, texture.width, texture.height),
+                    new Vector2(0.5f, 0.5f)
+                );
+
+                // Create glyph
+                TMP_SpriteGlyph glyph = new TMP_SpriteGlyph
+                {
+                    index = 0,
+                    sprite = sprite,
+                    glyphRect = new GlyphRect(0, 0, texture.width, texture.height),
+                    metrics = new GlyphMetrics(
+                        texture.width,
+                        texture.height,
+                        0,
+                        texture.height,
+                        texture.width
+                    ),
+                    scale = 1.0f
+                };
+
+                // Add glyph (IMPORTANT: use Add, not assignment)
+                spriteAsset.spriteGlyphTable.Add(glyph);
+
+                // Create character
+                TMP_SpriteCharacter character = new TMP_SpriteCharacter(0, glyph)
+                {
+                    name = spriteName
+                };
+
+                // Add character
+                spriteAsset.spriteCharacterTable.Add(character);
+
+                // Finalize
+                spriteAsset.UpdateLookupTables();
+
+                return spriteAsset;
+            }
+            catch
+            {
+                return null;
+            }
         }
     }
 }

@@ -35,8 +35,10 @@ namespace Wanxiang_PersonalMod.Patches
                 Image heroImg = Utils.Helpers.GetPrivateField<Image>(__instance, "heroImg");
                 heroImg.sprite = GameTools.LoadHeroImage(text);
                 TextMeshProUGUI titleText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "titleText");
+                TextMeshProUGUI nameText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "nameText");
                 titleText.gameObject.SetActive(true);
-                titleText.text = "<color=#fda63a>Heavenly Demon</color>";
+                titleText.text = Utils.Helpers.Title;
+                nameText.text = GameManager.Instance.Player.Name;
             }
         }
     }

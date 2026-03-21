@@ -26,14 +26,22 @@ namespace Wanxiang_PersonalMod.Patches
         [HarmonyPostfix]
         public static void NewGame(Player __instance)
         {
-            if (!Utils.Helpers.IsHeavenlyDemon())
+            if (!Utils.Helpers.IsHeavenlyDemonInit())
             {
                 return;
             }
             BaseAttribute attribute = __instance.BaseAttribute;
+            ExHero hero = ExDataFactory<ExHero>.Instance.GetDataById(__instance.GetHeroId());
+            hero.CardName = Utils.Helpers.Title;
+            hero.CardNameFinal = Utils.Helpers.Title;
             //Add percent increases
             attribute.AddValue(((int)Utils.Helpers.PercentAttributes.HP).ToString(), 200);
-            attribute.AddValue(((int)Utils.Helpers.PercentAttributes.Damage).ToString(), 200);
+            attribute.AddValue(((int)Utils.Helpers.PercentAttributes.Damage).ToString(), 100);
+            foreach (string id in Utils.Helpers.GetCustomSkills())
+            {
+                __instance.AddSkill(id, 1);
+            }
+            
 
         }
     }
