@@ -15,10 +15,19 @@ namespace Wanxiang_PersonalMod.Patches
                 return;
             }
             BaseAttribute attribute = __instance.BaseAttribute;
-            //increase base attributes by 1% each month
-            Utils.Helpers.AddBaseAttributes(attribute, 0.01);
-            //increase skill value by 10 each month
-            Utils.Helpers.AddSkillAttributes(attribute, 10);
+            
+            if (Mod.config.BaseGrowth)
+            {
+                //increase base attributes by 1% each month
+                Utils.Helpers.AddBaseAttributes(attribute, 0.01);
+            }
+            
+            if (Mod.config.SkillGrowth)
+            {
+                //increase skill value by 10 each month
+                Utils.Helpers.AddSkillAttributes(attribute, 5);
+            }
+            
 
         }
 
@@ -32,16 +41,24 @@ namespace Wanxiang_PersonalMod.Patches
             }
             BaseAttribute attribute = __instance.BaseAttribute;
             ExHero hero = ExDataFactory<ExHero>.Instance.GetDataById(__instance.GetHeroId());
-            hero.CardName = Utils.Helpers.Title;
-            hero.CardNameFinal = Utils.Helpers.Title;
+
+            if (Mod.config.ChangeTitle)
+            {
+                hero.CardName = Utils.Helpers.Title;
+                hero.CardNameFinal = Utils.Helpers.Title;
+            }
+            
             //Add percent increases
             attribute.AddValue(((int)Utils.Helpers.PercentAttributes.HP).ToString(), 200);
             attribute.AddValue(((int)Utils.Helpers.PercentAttributes.Damage).ToString(), 100);
-            foreach (string id in Utils.Helpers.GetCustomSkills())
+            if (Mod.config.AddSkills)
             {
-                __instance.AddSkill(id, 1);
+                foreach (string id in Utils.Helpers.GetCustomSkills())
+                {
+                    __instance.AddSkill(id, 1);
+                }
             }
-            
+                  
 
         }
     }

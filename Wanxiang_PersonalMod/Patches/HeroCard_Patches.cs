@@ -32,12 +32,8 @@ namespace Wanxiang_PersonalMod.Patches
             }
 
             Utils.CustomSkills.UpdatePlayerSkills(heroUnit);
-            foreach (HeroSkillUnit skill in heroUnit.skills)
-            {
-                ExSkill exSkill = ExDataFactory<ExSkill>.Instance.GetDataById(skill.SkillId);
-                Main.Log.LogInfo($"Equipped Skill: {exSkill.Name}");
-            }
             Utils.Helpers.Call(__instance, "UpdateSkillPage");
+            __instance.UpdateAllSkillEnable();
 
         }
     }

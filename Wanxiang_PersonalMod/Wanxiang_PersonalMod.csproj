@@ -17,7 +17,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\..\Program Files %28x86%29\Steam\steamapps\common\wanxiang\wanxiang\BepInEx\plugins\</OutputPath>
+    <OutputPath>..\..\..\..\Program Files %28x86%29\Steam\steamapps\common\wanxiang\wanxiang\Mods\PersonalMod\Scripts\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -37,10 +37,6 @@
     </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>DLL\Assembly-CSharp.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="BepInEx">
-      <HintPath>DLL\BepInEx.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -81,6 +77,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Config\ConfigParser.cs" />
+    <Compile Include="Config\ModConfig.cs" />
+    <Compile Include="Mod.cs" />
+    <Compile Include="Patches\Puzzle_Patches.cs" />
     <Compile Include="Patches\GameTools_Patches.cs" />
     <Compile Include="Patches\HeroCardBg_Patches.cs" />
     <Compile Include="Patches\HeroDetail_Patches.cs" />
@@ -94,6 +94,7 @@
     <Compile Include="Patches\Battle_Patches.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Config\ConfigEntryAttribute.cs" />
     <Compile Include="Utils\CustomSkills.cs" />
     <Compile Include="Utils\Helpers.cs" />
   </ItemGroup>

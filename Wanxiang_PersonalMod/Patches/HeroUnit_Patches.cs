@@ -16,7 +16,6 @@ namespace Wanxiang_PersonalMod.Patches
             if (dataById == null) return;
             if (!dataById.IsPlayer) return;
             if (!Utils.Helpers.IsHeavenlyDemon()) return;
-
             Utils.CustomSkills.UpdatePlayerSkills(__instance);
         }
 
@@ -35,6 +34,10 @@ namespace Wanxiang_PersonalMod.Patches
                 return;
             }
             if (!Utils.Helpers.IsHeavenlyDemon())
+            {
+                return;
+            }
+            if (!Mod.config.SetFlags)
             {
                 return;
             }

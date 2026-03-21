@@ -26,6 +26,10 @@ namespace Wanxiang_PersonalMod.Patches
             {
                 return;
             }
+            if (!Mod.config.ChangeTitle)
+            {
+                return;
+            }
             dataById.CardName = Utils.Helpers.Title;
             dataById.Title = Utils.Helpers.Title;
             dataById.CardNameFinal = Utils.Helpers.Title;
@@ -39,6 +43,10 @@ namespace Wanxiang_PersonalMod.Patches
         public static void BattleName(BattleMenu __instance)
         {
             if (!Utils.Helpers.IsHeavenlyDemon())
+            {
+                return;
+            }
+            if (!Mod.config.ChangeTitle)
             {
                 return;
             }

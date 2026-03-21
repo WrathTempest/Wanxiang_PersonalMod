@@ -10,7 +10,11 @@ namespace Wanxiang_PersonalMod.Patches
         [HarmonyPostfix]
         public static void ApCost(HeroObj __instance)
         {
-            Main.Log.LogInfo("Successfully Set Debuff Resistance!");
+            //Main.Log.LogInfo("Successfully Set Debuff Resistance!");
+            if (!Mod.config.DebuffImmunity)
+            {
+                return;
+            }
             if (!Utils.Helpers.IsHeavenlyDemon())
             {
                 return;

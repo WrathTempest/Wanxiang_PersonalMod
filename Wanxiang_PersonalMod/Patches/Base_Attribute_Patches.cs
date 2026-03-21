@@ -19,6 +19,10 @@ namespace Wanxiang_PersonalMod.Patches
             {
                 return;
             }
+            if (!Mod.config.GainMultiply)
+            {
+                return;
+            }
             if (Utils.Helpers.IsBaseAttribute(id))
             {
                 value *= 2; //double base attribute stat gain

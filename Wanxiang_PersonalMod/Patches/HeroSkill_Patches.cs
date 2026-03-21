@@ -19,6 +19,10 @@ namespace Wanxiang_PersonalMod.Patches
             {
                 return;
             }
+            if (!Mod.config.LimitAPCost)
+            {
+                return;
+            }
             //All skills cost 1 AP or Less
             __result = Math.Min(__result, 1);
         }

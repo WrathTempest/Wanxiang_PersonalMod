@@ -34,10 +34,13 @@ namespace Wanxiang_PersonalMod.Patches
                 }
                 Image heroImg = Utils.Helpers.GetPrivateField<Image>(__instance, "heroImg");
                 heroImg.sprite = GameTools.LoadHeroImage(text);
-                TextMeshProUGUI titleText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "titleText");
-                TextMeshProUGUI nameText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "nameText");
-                titleText.gameObject.SetActive(true);
-                titleText.text = Utils.Helpers.Title;
+                if (Mod.config.ChangeTitle)
+                {
+                    TextMeshProUGUI titleText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "titleText");
+                    titleText.gameObject.SetActive(true);
+                    titleText.text = Utils.Helpers.Title;
+                }                
+                TextMeshProUGUI nameText = Utils.Helpers.GetPrivateField<TextMeshProUGUI>(__instance, "nameText");            
                 nameText.text = GameManager.Instance.Player.Name;
             }
         }

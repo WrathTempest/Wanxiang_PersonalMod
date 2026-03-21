@@ -16,6 +16,7 @@ namespace Wanxiang_PersonalMod.Utils
     /// </summary>
     internal static class Helpers
     {
+        
         private static readonly List<string> _talents = new List<string>()
         {
             "69420"
@@ -23,6 +24,19 @@ namespace Wanxiang_PersonalMod.Utils
         public static readonly string Title = "<color=#ff5a00>Heavenly Demon</color>";
         public static Dictionary<string, Sprite> CustomSprites = new Dictionary<string, Sprite>();
         private static readonly System.Random _rng = new System.Random();
+
+        public static int GetValidStringCount (List<string> list)
+        {
+            int count = 0;
+            foreach (string s in list)
+            {
+                if (GameTools.CheckExStringValid(s))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
         public enum BaseAttributes 
         {
             Constitution = 2,
@@ -68,6 +82,29 @@ namespace Wanxiang_PersonalMod.Utils
             ActionPointsBonus = 18,
             CardNumber = 15,
             ActionNumber = 0
+        }
+
+        public static List<string> NormalizeList(List<string> list, int targetCount, string fillValue = "0")
+        {
+            if (list == null)
+                list = new List<string>();
+
+            // Trim if too large
+            if (list.Count > targetCount)
+            {
+                list.RemoveRange(targetCount, list.Count - targetCount);
+            }
+            // Add if too small
+            else if (list.Count < targetCount)
+            {
+                int toAdd = targetCount - list.Count;
+                for (int i = 0; i < toAdd; i++)
+                {
+                    list.Add(fillValue);
+                }
+            }
+
+            return list;
         }
 
         public static List<string> GetCustomSkills()
@@ -383,7 +420,7 @@ namespace Wanxiang_PersonalMod.Utils
         public static void LogCaller(string message = "", int skipFrames = 1)
         {
             string caller = GetRealCaller(skipFrames + 1); // +1 for hero.battleDataBehaviour.battleData method
-            Main.Log.LogInfo($"{message} Called by: {caller}");
+            //Main.Log.LogInfo($"{message} Called by: {caller}");
         }
 
         public static object Call(
@@ -470,8 +507,8 @@ namespace Wanxiang_PersonalMod.Utils
 
             byte[] png = tex.EncodeToPNG();
 
-            string pluginDir = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            string dumpDir = System.IO.Path.Combine(pluginDir, "Image", "Dump");
+            
+            string dumpDir = System.IO.Path.Combine(Mod.pluginDir, "Image", "Dump");
 
             Directory.CreateDirectory(dumpDir);
 
@@ -482,10 +519,8 @@ namespace Wanxiang_PersonalMod.Utils
 
         public static Dictionary<string, Sprite> LoadReplacementSprites()
         {
-            Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
-
-            string pluginDir = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            string replaceDir = System.IO.Path.Combine(pluginDir, "Image", "Replace");
+            Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();            
+            string replaceDir = Path.Combine(Mod.pluginDir, "Image", "Replace");
 
             if (!Directory.Exists(replaceDir))
                 return sprites;

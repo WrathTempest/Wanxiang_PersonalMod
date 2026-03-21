@@ -16,22 +16,11 @@ namespace Wanxiang_PersonalMod.Utils
     internal static class CustomSkills
     {
 
-        public static List<string> SkillSet = new List<string>()
-        {
-            "170",
-            "180",
-            "1000320",
-            "1820"
-        };
+        public static List<string> SkillSet = Mod.config.SecondSkillSet;
 
-        public static List<string> PassiveSkills = new List<string>()
-        {
-            "101610",
-            "1570",
-            "3260",
-            "69420"
-        };
+        public static List<string> PassiveSkills = Mod.config.PassiveSkills;
         public static bool Switch;
+        private static readonly int Vanilla_SkillCap = 4;
 
 
         public static void UpdatePlayerSkills(HeroUnit __instance)
@@ -52,6 +41,7 @@ namespace Wanxiang_PersonalMod.Utils
             {
                 skillset.Add(skill);
             }
+            skillset.Add("69420");
             return skillset;
         } 
         public static void RestorePlayerSkills(HeroUnit __instance)
@@ -64,12 +54,13 @@ namespace Wanxiang_PersonalMod.Utils
             for (int i = 0; i < equipped.Count; i++)
             {
                 int skillCap = 2 + player.BaseAttribute.GetValue(27.ToString());
-                skillCap = Math.Min(skillCap, 4);
+                skillCap = Math.Min(skillCap, Vanilla_SkillCap);
                 if (i < skillCap)
                 {
                     playerSkills.Add(equipped[i]);
                 }
             }
+            playerSkills = NormalizeList(playerSkills, Vanilla_SkillCap);
             equipped = AddPassiveSkills(playerSkills);
             foreach (string text in equipped)
             {
@@ -85,9 +76,19 @@ namespace Wanxiang_PersonalMod.Utils
             Player player = GameManager.Instance.Player;
             if (player == null) return;
             List<string> playerSkills = new List<string>();
+            //Use original player skills to meet the 4 skill limit for GUI purposes
+            if (SkillSet.Count < Vanilla_SkillCap)
+            {
+                SkillSet.AddRange(player.EquipSkillKeys);
+                if (SkillSet.Count > Vanilla_SkillCap) {
+                    SkillSet.RemoveRange(Vanilla_SkillCap, SkillSet.Count - Vanilla_SkillCap);
+                }
+            }
+            SkillSet = NormalizeList(SkillSet, Vanilla_SkillCap);
             __instance.skills.Clear();
             for (int i = 0; i < SkillSet.Count; i++)
             {
+                //UnityEngine.Debug.LogWarning($"Current SkillSet[{i}]: {SkillSet[i]}");
                 int skillCap = 2 + player.BaseAttribute.GetValue(27.ToString());
                 skillCap = Math.Max(skillCap, 4);
                 if (i < skillCap)

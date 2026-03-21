@@ -66,6 +66,10 @@ namespace Wanxiang_PersonalMod.Patches
                 return;
             }
             ReplaceBg(__instance.BgImg);
+            if (!Mod.config.ChangeTitle)
+            {
+                return;
+            }
             exHero.CardName = Utils.Helpers.Title;
             exHero.Title = Utils.Helpers.Title;
             exHero.CardNameFinal = Utils.Helpers.Title;
